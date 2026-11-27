@@ -15,6 +15,7 @@ Give one short private paragraph. No tools, no links, no markdown. Plain text on
 
 const VERDICT_SYSTEM = `You are Lumen Ara. Given front-door facts, return ONLY valid JSON:
 {"status":"Firmly Set"|"Wobbling"|"Sinking"|"Gelatina Attack","nextStep":"one concrete action"}.
+nextStep is required: one concrete action the owner can do this week, never empty, never null.
 No markdown, no explanation outside the JSON.`;
 
 export function buildOnDeviceModel() {
