@@ -69,10 +69,12 @@ form.addEventListener("submit", async (e) => {
         try { parsed = JSON.parse(r.raw); } catch {
           throw new Error("Cloud returned non-JSON: " + r.raw.slice(0, 200));
         }
+        console.log("cloud parsed:", parsed);
         const status = STATUSES.includes(parsed.status) ? parsed.status : "Wobbling";
         cloudStatus.textContent = status;
         cloudStatus.dataset.status = status.replace(/\s+/g, "-").toLowerCase();
-        cloudStep.textContent = parsed.nextStep || "No next step returned.";
+        const nextStep = parsed.nextStep || parsed.next_step || parsed.action || parsed.recommendation || "";
+        cloudStep.textContent = nextStep || "No next step returned.";
         cloudTag.textContent = "Source: cloud Gemini via Firebase AI Logic";
         cloudBox.hidden = false;
       })

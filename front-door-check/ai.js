@@ -4,7 +4,8 @@ import {
   getAI,
   getGenerativeModel,
   GoogleAIBackend,
-  InferenceMode
+  InferenceMode,
+  Schema
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });
@@ -35,12 +36,20 @@ export function buildOnDeviceModel() {
   });
 }
 
+const VERDICT_SCHEMA = Schema.object({
+  properties: {
+    status: Schema.enumString(["Firmly Set", "Wobbling", "Sinking", "Gelatina Attack"]),
+    nextStep: Schema.string()
+  },
+  required: ["status", "nextStep"]
+});
+
 export function buildCloudModel() {
   return getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: {
       model: "gemini-4-hydrogen",
-      generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: VERDICT_SCHEMA }
     },
     systemInstruction: VERDICT_SYSTEM
   });
