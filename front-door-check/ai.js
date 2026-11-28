@@ -38,7 +38,7 @@ export function buildOnDeviceModel() {
 
 const VERDICT_SCHEMA = Schema.object({
   properties: {
-    status: Schema.enumString(["Firmly Set", "Wobbling", "Sinking", "Gelatina Attack"]),
+    status: Schema.enumString({ enum: ["Firmly Set", "Wobbling", "Sinking", "Gelatina Attack"] }),
     nextStep: Schema.string()
   },
   required: ["status", "nextStep"]
